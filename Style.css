@@ -1,0 +1,539 @@
+
+:root {
+  --pine: #163a2b;
+  --moss: #245943;
+  --mint: #d9efe4;
+  --sand: #f7f5ef;
+  --paper: #ffffff;
+  --ink: #18221d;
+  --muted: #55655d;
+  --line: #dce4de;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.topbar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+  gap: 16px;
+}
+
+.logo {
+  font-weight: 800;
+  color: var(--pine);
+  text-decoration: none;
+  font-size: 1.15rem;
+}
+
+.menu {
+  display: flex;
+  gap: 22px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.menu a.current,
+.menu a:hover {
+  color: var(--pine);
+}
+
+.banner {
+  background: var(--pine);
+  color: #ffffff;
+  padding: 52px 0;
+}
+
+.banner-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (max-width: 780px) {
+  .banner-grid { grid-template-columns: 1fr; }
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 8px;
+}
+
+.banner h1 {
+  margin: 0 0 12px;
+  font-size: 2.1rem;
+  line-height: 1.2;
+}
+
+.sub, .lead-p {
+  color: var(--muted);
+}
+
+.banner .sub {
+  color: #e4efe9;
+  margin-bottom: 22px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-solid {
+  background: var(--moss);
+  color: #ffffff;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.btn-outline {
+  border: 1px solid var(--moss);
+  color: var(--pine);
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.banner .btn-outline {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.checklist {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.checklist li {
+  margin-bottom: 8px;
+}
+
+.section-pad {
+  padding: 44px 0;
+}
+
+.narrow {
+  max-width: 760px;
+}
+
+.head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: var(--pine);
+  color: #ffffff;
+  border-color: var(--pine);
+}
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.track-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--moss);
+  border-radius: 8px;
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+@media (max-width: 700px) {
+  .track-item { flex-direction: column; align-items: flex-start; }
+}
+
+.pill {
+  display: inline-block;
+  background: var(--mint);
+  color: var(--pine);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.track-item h2 {
+  margin: 4px 0 6px;
+  font-size: 1.2rem;
+}
+
+.track-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.note-stack {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.note, .booking-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.booking-form {
+  display: grid;
+  gap: 14px;
+  max-width: 540px;
+  margin-top: 16px;
+}
+
+.booking-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.msg {
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+
+.foot {
+  background: var(--pine);
+  color: #dceae3;
+  padding: 18px 0;
+  text-align: center;
+  margin-top: 24px;
+}
+
+.foot p { margin: 0; }
+
+.btn-solid.is-submitted,
+.btn-solid:disabled {
+  background-color: #6b7280;
+  border-color: #6b7280;
+  color: #ffffff;
+  cursor: default;
+  opacity: 0.9;
+}
+
+button.is-submitted,
+input.is-submitted,
+a.btn-solid.is-submitted,
+.btn-solid.is-submitted,
+.btn.is-submitted {
+  background: #6b7280 !important;
+  background-color: #6b7280 !important;
+  border-color: #6b7280 !important;
+  color: #ffffff !important;
+  cursor: default;
+}
+
+/* 1. Layered botanical / canopy & contour texture on the dark green banner */
+section[class*="hero"],
+header[class*="hero"],
+.hero-banner,
+.banner {
+  position: relative;
+  overflow: hidden;
+  background-color: #1b4d3e;
+  background-image:
+    radial-gradient(circle at 88% 20%, rgba(167, 243, 208, 0.16), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(52, 211, 153, 0.14), transparent 45%),
+    repeating-linear-gradient(
+      -35deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    linear-gradient(135deg, #164235 0%, #235d48 55%, #194738 100%);
+  border-bottom: 4px solid #6ee7b7;
+}
+
+/* Soft leaf/canopy glow accent in the background */
+section[class*="hero"]::before,
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+/* Keep banner text & buttons crisp above background layers */
+section[class*="hero"] > *,
+.hero-banner > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 2. Give the "What Every Session Includes" panel a frosted field-card look */
+[class*="include"],
+[class*="session"],
+.hero-card,
+.panel,
+aside {
+  background: rgba(11, 36, 28, 0.42);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(167, 243, 208, 0.28);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+/* 3. Add a subtle left accent bar to the inquiry section below */
+#book,
+[id*="inquiry"] {
+  border-left: 4px solid #235d48;
+  padding-left: 18px;
+}
+
+/* Ecosystem visual layer: forest canopy ridges + river/estuary ripple contours */
+section[class*="hero"],
+header[class*="hero"],
+.hero-banner,
+.banner {
+  position: relative;
+  overflow: hidden;
+  background-color: #163f32;
+  background-image:
+    /* Sunlit forest canopy glow */
+    radial-gradient(circle at 78% 18%, rgba(167, 243, 208, 0.2), transparent 38%),
+    /* Estuary / river water ripple lines along the lower edge */
+    repeating-linear-gradient(
+      176deg,
+      rgba(125, 211, 252, 0.08) 0px,
+      rgba(125, 211, 252, 0.08) 2px,
+      transparent 2px,
+      transparent 11px
+    ),
+    /* Deep forest & watershed gradient */
+    linear-gradient(145deg, #13382c 0%, #1e5643 58%, #15443a 100%);
+  border-bottom: 4px solid #34d399;
+}
+
+/* Layered mountain / canopy silhouette band at the bottom of the hero */
+section[class*="hero"]::after,
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: -14px;
+  height: 42px;
+  background:
+    radial-gradient(ellipse 18% 28px at 14% 100%, rgba(11, 34, 27, 0.72) 98%, transparent 100%),
+    radial-gradient(ellipse 22% 36px at 36% 100%, rgba(11, 34, 27, 0.65) 98%, transparent 100%),
+    radial-gradient(ellipse 20% 30px at 62% 100%, rgba(11, 34, 27, 0.72) 98%, transparent 100%),
+    radial-gradient(ellipse 24% 38px at 86% 100%, rgba(11, 34, 27, 0.65) 98%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Keep text, buttons, and cards cleanly above the silhouette layer */
+section[class*="hero"] > *,
+.hero-banner > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle habitat-zone accent bar on the inquiry section */
+#book,
+[id*="inquiry"] {
+  border-left: 4px solid #1e5643;
+  background-image: linear-gradient(90deg, rgba(52, 211, 153, 0.06), transparent 28%);
+  padding-left: 18px;
+}
+
+/* =========================================
+   ACTIVITIES PAGE: Trail, Habitat & Field Notes
+   ========================================= */
+body[class*="activit"] main,
+body[data-page="activities"] main,
+main[class*="activit"] {
+  background-image:
+    radial-gradient(circle at 92% 10%, rgba(16, 185, 129, 0.08), transparent 34%),
+    linear-gradient(180deg, rgba(236, 253, 245, 0.55) 0%, rgba(255, 255, 255, 0) 240px);
+}
+
+/* Activity cards / tracks: crisp left habitat stripe & subtle lift */
+body[class*="activit"] article,
+body[class*="activit"] .card,
+body[class*="activit"] .activity-card,
+body[class*="activit"] .track-card,
+.activity-item {
+  position: relative;
+  border-left: 4px solid #1e5643;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(19, 56, 44, 0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+body[class*="activit"] article:hover,
+body[class*="activit"] .card:hover,
+body[class*="activit"] .activity-card:hover,
+body[class*="activit"] .track-card:hover,
+.activity-item:hover {
+  transform: translateY(-2px);
+  border-left-color: #0284c7;
+  box-shadow: 0 10px 22px rgba(19, 56, 44, 0.1);
+}
+
+/* Optional: alternate every 2nd card to a tidal/estuary teal-blue accent */
+body[class*="activit"] article:nth-of-type(even),
+body[class*="activit"] .card:nth-of-type(even),
+body[class*="activit"] .activity-card:nth-of-type(even) {
+  border-left-color: #0f766e;
+}
+
+/* =========================================
+   ABOUT PAGE: Canopy, Soil & Conservation Roots
+   ========================================= */
+body[class*="about"] main,
+body[data-page="about"] main,
+main[class*="about"] {
+  background-image:
+    radial-gradient(circle at 8% 14%, rgba(52, 211, 153, 0.1), transparent 36%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(22, 66, 53, 0.025) 0px,
+      rgba(22, 66, 53, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+/* Highlight sections / mission blocks on About with a top botanical rule */
+body[class*="about"] section,
+body[class*="about"] .about-section,
+.mission-box,
+.values-card {
+  border-top: 3px solid rgba(30, 86, 67, 0.35);
+  border-radius: 10px;
+  background-color: rgba(248, 250, 252, 0.72);
+  padding-top: 16px;
+}
+
+/* Subtle badge styling for tags/labels on Activities and About */
+body[class*="activit"] .tag,
+body[class*="about"] .tag,
+.badge,
+.pill {
+  display: inline-block;
+  background-color: #ecfdf5;
+  color: #14532d;
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+<link rel="stylesheet" href="Style.css">
+
+/* --- About Page Styles --- */
+.developer-card {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px;
+    width: 250px;
+    text-align: center;
+    display: inline-block; /* Aligns cards side-by-side */
+    vertical-align: top;
+    background: #f4f4f4;
+}
+
+.dev-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* Makes photos circular */
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+

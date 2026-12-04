@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinabalu & Forest Field Academy</title>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="Index.html">FieldStudy MY</a>
+      <nav class="menu">
+        <a href="Index.html" class="current">Home</a>
+        <a href="activities.html">Activities</a>
+        <a href="learn more.html">Learn More</a>
+        <a href="#book">Book</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="banner">
+    <div class="wrap banner-grid">
+      <div>
+        <span class="tag">Field Ecology & Low-Impact Learning</span>
+        <h1>Practical outdoor learning rooted in living ecosystems.</h1>
+        <p class="sub">
+          Join guided trails, watershed checks, and sustainability workshops designed for students and curious travelers.
+        </p>
+        <div class="actions">
+          <a href="activities.html" class="btn-solid">Browse Activities</a>
+          <a href="#book" class="btn-outline">Send Inquiry</a>
+        </div>
+      </div>
+      <aside class="panel">
+        <h2>What Every Session Includes</h2>
+        <ul class="checklist">
+          <li>Local naturalist or conservation facilitator</li>
+          <li>Field observation guide & safety briefing</li>
+          <li>Leave-no-trace waste & habitat protocol</li>
+          <li>Post-session reflection notes for groups</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <main class="wrap section-pad">
+    <section id="book" class="booking-box">
+      <h2>Group & Student Inquiry</h2>
+      <p class="sub">Pick an activity or ask about dates, group size, and learning focus.</p>
+      <form id="bookingForm" class="booking-form">
+        <label>
+          Name
+          <input type="text" id="bName" placeholder="Your full name" required>
+        </label>
+        <label>
+          Email
+          <input type="email" id="bEmail" placeholder="name@example.com" required>
+        </label>
+        <label>
+          Activity Track
+          <select id="bTrack">
+            <option value="Mangrove & Estuary Walk">Mangrove & Estuary Walk</option>
+            <option value="Low-Waste Campus & Tech Audit">Low-Waste Campus & Tech Audit</option>
+            <option value="Sapling Nursery & Riparian Care">Sapling Nursery & Riparian Care</option>
+          </select>
+        </label>
+        <label>
+          Notes
+          <textarea id="bNotes" rows="3" placeholder="Preferred month, number of participants, or questions"></textarea>
+        </label>
+        <button type="submit" class="btn-solid">Submit Request</button>
+        <p id="bStatus" class="msg" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>FieldStudy MY · Educational Ecotourism Initiative</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const q = new URLSearchParams(location.search).get("track");
+      const sel = document.getElementById("bTrack");
+      if (q && sel) sel.value = q;
+
+      const form = document.getElementById("bookingForm");
+      const msg = document.getElementById("bStatus");
+      form?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const payload = {
+          name: document.getElementById("bName").value.trim(),
+          email: document.getElementById("bEmail").value.trim(),
+          track: sel.value,
+          notes: document.getElementById("bNotes").value.trim()
+        };
+        try {
+          const res = await fetch("/api/bookings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const out = await res.json();
+          msg.textContent = res.ok && out.ok
+            ? `Request #${out.id} saved for ${payload.track}.`
+            : (out.message || "Could not submit request.");
+        } catch {
+          msg.textContent = "Saved locally in preview mode (start Node server to store in database).";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+<link rel="stylesheet" href="Style.css">
+

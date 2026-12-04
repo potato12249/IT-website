@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activities — FieldStudy MY</title>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="Index.html">FieldStudy MY</a>
+      <nav class="menu">
+        <a href="Index.html">Home</a>
+        <a href="activities.html" class="current">Activities</a>
+        <a href="learn more.html">Learn More</a>
+        <a href="Index.html#book">Book</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap section-pad">
+    <div class="head-row">
+      <div>
+        <span class="tag">Activity Catalog</span>
+        <h1>Learning Tracks</h1>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-topic="all" type="button">All</button>
+        <button class="tab" data-topic="ecology" type="button">Ecology</button>
+        <button class="tab" data-topic="sustainability" type="button">Sustainability</button>
+      </div>
+    </div>
+
+    <div class="track-list">
+      <article class="track-item" data-topic="ecology">
+        <div>
+          <span class="pill">Ecology</span>
+          <h2>Mangrove & Estuary Walk</h2>
+          <p>Observe tidal root systems, crab burrows, and coastal bird movement while learning how wetlands buffer shorelines.</p>
+        </div>
+        <a class="btn-outline" href="Index.html?track=Mangrove+%26+Estuary+Walk#book">Select Track</a>
+      </article>
+
+      <article class="track-item" data-topic="sustainability">
+        <div>
+          <span class="pill">Sustainability</span>
+          <h2>Low-Waste Campus & Tech Audit</h2>
+          <p>Map everyday waste streams, power draw from electronics, and practical ways to cut single-use and e-waste impacts.</p>
+        </div>
+        <a class="btn-outline" href="Index.html?track=Low-Waste+Campus+%26+Tech+Audit#book">Select Track</a>
+      </article>
+
+      <article class="track-item" data-topic="ecology">
+        <div>
+          <span class="pill">Ecology</span>
+          <h2>Sapling Nursery & Riparian Care</h2>
+          <p>Work with local growers on native seedling care and riverbank buffer planting to prevent soil runoff.</p>
+        </div>
+        <a class="btn-outline" href="Index.html?track=Sapling+Nursery+%26+Riparian+Care#book">Select Track</a>
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>FieldStudy MY · Educational Ecotourism Initiative</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tabs = document.querySelectorAll(".tab");
+      const items = document.querySelectorAll(".track-item");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const topic = tab.dataset.topic;
+          tabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          items.forEach((item) => {
+            item.style.display = (topic === "all" || item.dataset.topic === topic) ? "flex" : "none";
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
+<link rel="stylesheet" href="Style.css">
+
