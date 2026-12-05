@@ -10,7 +10,9 @@
   --line: #dce4de;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -76,7 +78,9 @@ body {
 }
 
 @media (max-width: 780px) {
-  .banner-grid { grid-template-columns: 1fr; }
+  .banner-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .tag {
@@ -95,7 +99,8 @@ body {
   line-height: 1.2;
 }
 
-.sub, .lead-p {
+.sub,
+.lead-p {
   color: var(--muted);
 }
 
@@ -216,7 +221,10 @@ body {
 }
 
 @media (max-width: 700px) {
-  .track-item { flex-direction: column; align-items: flex-start; }
+  .track-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .pill {
@@ -246,7 +254,8 @@ body {
   margin-top: 22px;
 }
 
-.note, .booking-box {
+.note,
+.booking-box {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -289,7 +298,9 @@ body {
   margin-top: 24px;
 }
 
-.foot p { margin: 0; }
+.foot p {
+  margin: 0;
+}
 
 .btn-solid.is-submitted,
 .btn-solid:disabled {
@@ -312,26 +323,25 @@ a.btn-solid.is-submitted,
   cursor: default;
 }
 
-/* 1. Layered botanical / canopy & contour texture on the dark green banner */
+/* Layered botanical / canopy & contour texture on the dark green banner */
 section[class*="hero"],
 header[class*="hero"],
 .hero-banner,
 .banner {
   position: relative;
   overflow: hidden;
-  background-color: #1b4d3e;
+  background-color: #163f32;
   background-image:
-    radial-gradient(circle at 88% 20%, rgba(167, 243, 208, 0.16), transparent 42%),
-    radial-gradient(circle at 12% 85%, rgba(52, 211, 153, 0.14), transparent 45%),
+    radial-gradient(circle at 78% 18%, rgba(167, 243, 208, 0.2), transparent 38%),
     repeating-linear-gradient(
-      -35deg,
-      rgba(255, 255, 255, 0.03) 0px,
-      rgba(255, 255, 255, 0.03) 2px,
+      176deg,
+      rgba(125, 211, 252, 0.08) 0px,
+      rgba(125, 211, 252, 0.08) 2px,
       transparent 2px,
-      transparent 14px
+      transparent 11px
     ),
-    linear-gradient(135deg, #164235 0%, #235d48 55%, #194738 100%);
-  border-bottom: 4px solid #6ee7b7;
+    linear-gradient(145deg, #13382c 0%, #1e5643 58%, #15443a 100%);
+  border-bottom: 4px solid #34d399;
 }
 
 /* Soft leaf/canopy glow accent in the background */
@@ -343,57 +353,6 @@ section[class*="hero"]::before,
   background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 22px 22px;
   pointer-events: none;
-}
-
-/* Keep banner text & buttons crisp above background layers */
-section[class*="hero"] > *,
-.hero-banner > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* 2. Give the "What Every Session Includes" panel a frosted field-card look */
-[class*="include"],
-[class*="session"],
-.hero-card,
-.panel,
-aside {
-  background: rgba(11, 36, 28, 0.42);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(167, 243, 208, 0.28);
-  border-radius: 12px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
-}
-
-/* 3. Add a subtle left accent bar to the inquiry section below */
-#book,
-[id*="inquiry"] {
-  border-left: 4px solid #235d48;
-  padding-left: 18px;
-}
-
-/* Ecosystem visual layer: forest canopy ridges + river/estuary ripple contours */
-section[class*="hero"],
-header[class*="hero"],
-.hero-banner,
-.banner {
-  position: relative;
-  overflow: hidden;
-  background-color: #163f32;
-  background-image:
-    /* Sunlit forest canopy glow */
-    radial-gradient(circle at 78% 18%, rgba(167, 243, 208, 0.2), transparent 38%),
-    /* Estuary / river water ripple lines along the lower edge */
-    repeating-linear-gradient(
-      176deg,
-      rgba(125, 211, 252, 0.08) 0px,
-      rgba(125, 211, 252, 0.08) 2px,
-      transparent 2px,
-      transparent 11px
-    ),
-    /* Deep forest & watershed gradient */
-    linear-gradient(145deg, #13382c 0%, #1e5643 58%, #15443a 100%);
-  border-bottom: 4px solid #34d399;
 }
 
 /* Layered mountain / canopy silhouette band at the bottom of the hero */
@@ -421,6 +380,19 @@ section[class*="hero"] > *,
   z-index: 1;
 }
 
+/* Give the "What Every Session Includes" panel a frosted field-card look */
+[class*="include"],
+[class*="session"],
+.hero-card,
+.panel,
+aside {
+  background: rgba(11, 36, 28, 0.42);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(167, 243, 208, 0.28);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
 /* Subtle habitat-zone accent bar on the inquiry section */
 #book,
 [id*="inquiry"] {
@@ -440,7 +412,6 @@ main[class*="activit"] {
     linear-gradient(180deg, rgba(236, 253, 245, 0.55) 0%, rgba(255, 255, 255, 0) 240px);
 }
 
-/* Activity cards / tracks: crisp left habitat stripe & subtle lift */
 body[class*="activit"] article,
 body[class*="activit"] .card,
 body[class*="activit"] .activity-card,
@@ -464,7 +435,6 @@ body[class*="activit"] .track-card:hover,
   box-shadow: 0 10px 22px rgba(19, 56, 44, 0.1);
 }
 
-/* Optional: alternate every 2nd card to a tidal/estuary teal-blue accent */
 body[class*="activit"] article:nth-of-type(even),
 body[class*="activit"] .card:nth-of-type(even),
 body[class*="activit"] .activity-card:nth-of-type(even) {
@@ -488,7 +458,6 @@ main[class*="about"] {
     );
 }
 
-/* Highlight sections / mission blocks on About with a top botanical rule */
 body[class*="about"] section,
 body[class*="about"] .about-section,
 .mission-box,
@@ -499,7 +468,6 @@ body[class*="about"] .about-section,
   padding-top: 16px;
 }
 
-/* Subtle badge styling for tags/labels on Activities and About */
 body[class*="activit"] .tag,
 body[class*="about"] .tag,
 .badge,
@@ -514,26 +482,23 @@ body[class*="about"] .tag,
   font-weight: 600;
 }
 
-<link rel="stylesheet" href="Style.css">
-
 /* --- About Page Styles --- */
 .developer-card {
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 20px;
-    margin: 15px;
-    width: 250px;
-    text-align: center;
-    display: inline-block; /* Aligns cards side-by-side */
-    vertical-align: top;
-    background: #f4f4f4;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 15px;
+  width: 250px;
+  text-align: center;
+  display: inline-block;
+  vertical-align: top;
+  background: #f4f4f4;
 }
 
 .dev-photo {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%; /* Makes photos circular */
-    object-fit: cover;
-    margin-bottom: 10px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
 }
-
